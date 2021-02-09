@@ -1,4 +1,4 @@
-How does this differ form the standard include file? Rather than listing all the DLLs twice and including all the API includes, the syntax gets changed to: `libraries 'kernel32.dll','vulkan-1.dll'` Adding a new library is just the change in this one place.
+How does this differ from the standard include file? Rather than listing all the DLLs twice and including all the API includes, the syntax gets changed to: `libraries 'kernel32.dll','vulkan-1.dll'` Adding a new library is just the change in this one place.
 
 Because file names can have characters which are incompatible with symbol names, the standard include requires using a proxy name (ex. `vulkan_1`). This change converts the string to a numerical proxy internally -- just use the file name.
 
