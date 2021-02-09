@@ -72,4 +72,13 @@ for line in io.lines(arg[1]) do
   end
 end
 ```
-There are DLLs that export addresses for things other than functions. For example, COM interface GUIDs.
+One way to use the above script (dumpbin_to_fasmg.lua) is from CMD prompt:
+```cmd
+@REM pass in the search path to process or single file
+for %%G in (%*) do (
+	dumpbin /EXPORTS "%%G" >"%%~nG.exports"
+	lua54 dumpbin_to_fasmg.lua "%%~nG.exports" >"%%~nG.fasmg"
+	del "%%~nG.exports"
+)
+```
+Some care should be taken using DLLs directly. There are DLLs that export addresses for things other than functions. For example, COM interface GUIDs. Additionally, some APIs have their own functions for returning different versions of interfaces. We see this in modern graphics APIs.
