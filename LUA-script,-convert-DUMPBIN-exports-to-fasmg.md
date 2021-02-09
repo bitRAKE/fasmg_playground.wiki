@@ -31,13 +31,9 @@ for line in io.lines(arg[1]) do
       if not string.find(line,"DLL") then return end
     elseif string.find(line," time date stamp")==13 then
       -- TODO: output time date stamp ; file version ; hash ; comment to identify DLL version
-    elseif string.find(line," ordinal base")==13 then
-      ordinal = 0+string.match(line,"%d+")
     elseif string.find(line,"    ordinal hint RVA      name")==1 then
       -- setup for next phase of table read
       header,skip = false,0
-      -- must have an ordinal base
-      if ordinal < 0 then return end
       -- must have filename for DLL
       if string.len(baseName) < 1 then return end
       out = "import '" .. baseName .. "',\\\n"
@@ -60,7 +56,6 @@ for line in io.lines(arg[1]) do
 	-- most will default to labels the same as their import string
 	out = out .. string.format("%s,'%s',\\\n", funString, funString)
       end
-      ordinal = ordinal + 1
     else
       skip = skip + 1
       if skip > 1 then
