@@ -11,14 +11,14 @@ function fasmg_LineContinuations()
   local out = ""
 
   -- assume commas are present?
-  if string.find(sel,',\n',pointer) == nil then
+  if string.find(sel,',\r?\n',pointer) == nil then
     tail = ',\\\n'
   else
     tail = '\\\n'
   end
 
   repeat
-    part = string.find(sel,'\n',pointer)
+    part = string.find(sel,'\r?\n',pointer)
     if part == nil then
       -- no tail on last line
       out = out .. string.sub(sel,pointer,string.len(sel)-1)
