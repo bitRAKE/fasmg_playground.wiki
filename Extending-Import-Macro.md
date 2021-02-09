@@ -4,7 +4,7 @@ Because file names can have characters which are incompatible with symbol names,
 
 Side-effects are the API include file names are changed to `{DLL file name}.fasmg` (ex. `vulkan-1.dll.fasmg`). Also, the invocation of `import` must specify the DLL file name string.
 
-A potential problem is using different name casing than the API include has.
+A potential problem is using different letter casing on the string than the API include has.
 ```lua
 macro libraries? definitions&
 	section '.idata' import data readable writeable
