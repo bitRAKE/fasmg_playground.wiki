@@ -2,7 +2,8 @@ Kind of general solution to consume the DUMPBIN /export output.
 
 * standard names are given their identity symbolic name
 * ordinal exports are prefixed with the DLL ex: "my.dll.Ordinal#"
-* mangled exports are also named like an ordinal export
+* mangled exports are also named like an ordinal export<BR />
+(often these need a custom naming scheme)
 * SystemFunction# are given unique symbolic names ex: "my.dll.SystemFunction#"
 
 
@@ -63,9 +64,7 @@ for line in io.lines(arg[1]) do
     else
       skip = skip + 1
       if skip > 1 then
-        -- write file
-        -- trim final ",\\\n" from out
-        -- write to new buffer
+        -- TODO: trim final ",\\\n" from out
         io.write(out)
         return
       end
