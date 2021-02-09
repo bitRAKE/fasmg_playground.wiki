@@ -1,4 +1,4 @@
-Often we have output from other sources that need slight changes to be compatible with fasmg. Common among them is the joining of lines with the continuation character "\". Editors using SciTE or a compatible LUA interface should be able to use this function:
+Often we have output from other sources that need slight changes to be compatible with fasmg. Common among them is the joining of lines with the continuation character `\`. Editors using SciTE or a compatible LUA interface should be able to use this function:
 
 ```lua
 -- convert sequence of lines into fasmg compatible sequence
