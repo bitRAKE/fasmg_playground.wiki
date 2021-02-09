@@ -1,4 +1,10 @@
-How does this differ form the standard include file? Rather than listing all the DLLs twice and including all the API includes, the syntax get changed to: `libraries 'kernel32.dll','vulkan-1.dll'` Adding a new library is just the change in this one place. Because file names can have characters which are incompatible with symbol names, the standard include requires using a proxy name (ex. vulkan_1). This change converts the string to a numerical proxy internally -- just use the file name.
+How does this differ form the standard include file? Rather than listing all the DLLs twice and including all the API includes, the syntax gets changed to: `libraries 'kernel32.dll','vulkan-1.dll'` Adding a new library is just the change in this one place.
+
+Because file names can have characters which are incompatible with symbol names, the standard include requires using a proxy name (ex. vulkan_1). This change converts the string to a numerical proxy internally -- just use the file name.
+
+Side-effects are the API include file names are changed to `{DLL file name}.fasmg` (ex. vulkan-1.dll.fasmg). Also, the invocation of `import` must specify the DLL file name string.
+
+A potential problem is using different name casing than the API include has.
 ```lua
 macro libraries? definitions&
 	section '.idata' import data readable writeable
