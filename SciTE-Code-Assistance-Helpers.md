@@ -9,7 +9,6 @@ local tag_tbl = {["calminstruction"]=1,["namespace"]=1,["macro"]=1,["iterate"]=0
 function OnChar(char)
   if char == "\n" then
     line = editor:GetLine(editor:LineFromPosition(editor.CurrentPos - 1))
-    print("|" .. line .. "|")
     _,_,whitespace,keyword = string.find(line,"^(%s*)(%w+)")
     if keyword ~= nil then
     local foldit = tag_tbl[string.lower(keyword)]
