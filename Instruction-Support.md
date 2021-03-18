@@ -22,7 +22,7 @@ p6.inc -> p5.inc
 x64.inc -> 80387.inc ext/sse2.inc
 ```
 ### Map of x86 Extension Includes:
-Here we begin with a very long dependency chain from AVX2 to MXX. (With a slight branch for xsave.) Note that amd64 support include SSE2 - forming another branch!
+Here we begin with a very long dependency chain from AVX2 to MXX. (With a slight branch for xsave.) Note that amd64 support includes SSE2 - merging the middle of this chain to the main line!
 ```
 sse.inc		-> mmx.inc
 sse2.inc	-> sse.inc
