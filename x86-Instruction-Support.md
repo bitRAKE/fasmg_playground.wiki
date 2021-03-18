@@ -4,7 +4,7 @@
 
 Making sense of the instruction support within fasmg is a walk down x86 memory lane. Early on, advancement came in the form of a secondary floating-point processor (8087). The secondary chip was coupled with extensions to both over the years. We can see that in the first two groups below. [The arrows indicate the file on the left include other files.]
 
-At the 80386 we have such a substantial change that Tomasz Grysztar has decided to break the dependency chain - which doesn't happen again until the amd64 extension (file x64.inc).
+At the 80386 we have such a substantial change that Tomasz Grysztar has decided to break the dependency chain - which doesn't happen again until the amd64 extension (file x64.inc). Also of note, is the merger of x86 and x87 into a single processor with the P5.
 ```
 8086.inc
 80186.inc -> 8086.inc
