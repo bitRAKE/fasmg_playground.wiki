@@ -101,3 +101,17 @@ avx512.inc
 	avx512_ifma.inc
 	avx512_vbmi.inc
 ```
+How do these instruction groupings compare to compiler (gcc/clang) options?
+
+In most cases the naming is the same or very similar:
+```
+		clang option		fasmg file
+		-mpclmul		pclmulqdq.inc
+		-mx87			8087.inc
+		-m80387			80387.inc
+		-mpopcnt		sse4.2.inc
+		-mlzcnt			bmi1.inc
+```
+fasmg has some instructions in the core set - making the option superfluous: -msahf, -mfxsr, -mcx16, ...
+
+Not present in fasmg are some of the most recent extensions and some legacy AMD extensions (3dNow, LWP, XOP, SSE5, TBM). Looking at the plentiful examples, it's not too difficult to add instructions when needed.
