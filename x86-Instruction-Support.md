@@ -101,7 +101,9 @@ avx512.inc
 	avx512_ifma.inc
 	avx512_vbmi.inc
 ```
-How do these instruction groupings compare to compiler (gcc/clang) options?
+
+
+**_How do these instruction groupings compare to compiler (gcc/clang) options?_**
 
 In most cases the naming is the same or very similar:
 ```
