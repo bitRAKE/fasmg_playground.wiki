@@ -115,6 +115,6 @@ In most cases the naming is the same or very similar:
 		-mpopcnt		sse4.2.inc
 		-mlzcnt			bmi1.inc
 ```
-fasmg has some instructions in the core set - making the option superfluous: -msahf, -mfxsr, -mcx16, ...
+For some options fasmg has the instructions in the core set: -msahf, -mfxsr, -mcx16, ...
 
 Not present in fasmg are some of the most recent extensions and some legacy AMD extensions (3dNow, LWP, XOP, SSE5, TBM). Looking at the plentiful examples, it's not too difficult to add instructions when needed.
