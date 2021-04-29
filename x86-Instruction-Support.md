@@ -55,12 +55,10 @@ cet_ss.inc
 mmx.inc
 mpx.inc
 
-
 bmi1.inc	-> avx.inc
 bmi2.inc	-> bmi1.inc
 f16c.inc	-> avx.inc
 fma.inc		-> avx.inc
-
 
 pclmulqdq.inc -> AVX
 	sse.inc
@@ -76,7 +74,7 @@ vaes.inc -> AVX_512 or avx.inc
 vpclmulqdq.inc -> AVX_512 or avx.inc
 	pclmulqdq.inc
 ```
-#### avx512 addons (all linked to avx512f.inc -> avx2.inc)
+#### AVX512 addons (all linked to avx512f.inc -> avx2.inc)
 The Wikipedia article has a [lengthy write-up](https://en.wikipedia.org/wiki/AVX-512) on AVX512. fasmg has a common set defined in avx512.inc, but any individual extension can be included by itself due to the variability of support in processors.
 ```
 	avx512_4vnniw.inc
@@ -102,8 +100,9 @@ avx512.inc
 	avx512_ifma.inc
 	avx512_vbmi.inc
 ```
+![Venn Diagram of AVX512 Support](https://pbs.twimg.com/media/D3Yt10fXkAAe9Nd?format=jpg)
 
-
+### Transitioning From Other Languages
 **_How do these instruction groupings compare to compiler (gcc/clang) options?_**
 
 In most cases the naming is the same or very similar:
@@ -117,4 +116,4 @@ In most cases the naming is the same or very similar:
 ```
 For some options fasmg has the instructions in the core set: -msahf, -mfxsr, -mcx16, ...
 
-Not present in fasmg are some of the most recent extensions and some legacy AMD extensions (3dNow, LWP, XOP, SSE5, TBM). Looking at the plentiful examples, it's not too difficult to add instructions when needed.
+Not present in fasmg are some of the most recent extensions and some legacy AMD extensions (3dNow, LWP, XOP, SSE5, TBM). Looking at the plentiful examples, it's not too difficult to [add instructions when needed](https://board.flatassembler.net/topic.php?t=21823).
