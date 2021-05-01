@@ -3,6 +3,7 @@ The usual pattern for operating on streaming data is:
 * load
 * operation
 * non-temporal store
+
 We can talk about each of these in turn:
 
 To compensate for latency (time the processor takes to fetch data through cache hierarchy) the prefetch distance can be changed, but the throughput will often be hardware bound. It's important to note that processors can ignore cache hints.
