@@ -117,3 +117,14 @@ In most cases the naming is the same or very similar:
 For some options fasmg has the instructions in the core set: -msahf, -mfxsr, -mcx16, ...
 
 Not present in fasmg are some of the most recent extensions and some legacy AMD extensions (3dNow, LWP, XOP, SSE5, TBM). Looking at the plentiful examples, it's not too difficult to [add instructions when needed](https://board.flatassembler.net/topic.php?t=21823).
+
+
+### Q & A - Question and Answer:
+* _Downloaded fasmg, but only get errors when including additional instruction support?_
+
+This can happen in a couple instances that I'm aware of. Especially for 32-bit, the default processor support in ```/fasmg/packages/x86/include/format/format.inc``` is ```P5.inc```, and would need to be changed:
+```
+include 'x64.inc'
+use32
+```
+Another case is the need for ```/fasmg/packages/utility/xcalm.inc```.
