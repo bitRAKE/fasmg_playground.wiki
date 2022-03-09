@@ -35,7 +35,7 @@ avx.inc		-> sse4.2.inc	xsave.inc
 avx2.inc	-> avx.inc
 ```
 #### Independent Addons
-As you've gather by now the x86 instruction map is a mess. These little leaflets (continuing the tree metaphor) sprout in various places depending on the processor being coded for and aren't strictly required by previous extensions - their support is tried to a CPUID flag.
+As you've gather by now the x86 instruction map is a mess. These little leaflets (continuing the tree metaphor) sprout in various places depending on the processor being coded for and aren't strictly required by previous extensions - their support is tied to a CPUID flag.
 ```
 smx.inc
 rdtscp.inc
